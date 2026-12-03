@@ -5056,13 +5056,17 @@ function bindView(view, root) {
       e.stopPropagation();
       const id = b.dataset.check;
       setKnown(id, !state.known.has(id));
+      const scroll = window.scrollY;
       go('list');
+      window.scrollTo(0, scroll);
     }));
     $$('[data-open]', root).forEach((b) => b.addEventListener('click', (e) => {
       if (e.target.closest('[data-check]')) return;
       const id = b.dataset.open;
       state.list.openId = state.list.openId === id ? null : id;
+      const scroll = window.scrollY;
       go('list');
+      window.scrollTo(0, scroll);
     }));
   } else if (view === 'abi') {
     $$('[data-abiopt]', root).forEach((b) => b.addEventListener('click', () => pickAbi(b.dataset.abiopt)));
